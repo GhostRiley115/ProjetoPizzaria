@@ -1,0 +1,45 @@
+﻿@model ProjetoPizzaria.Models.Pedido
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h2 class="text-center">Monte seu Pedido</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Resumo" method="post">
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Escolha o Tamanho da Pizza</label>
+                    <div class="mb-4">
+                        <select asp-for="Tamanho" class="form-select">
+                            <option value="">Selecione...</option>
+                            <option value="Pequena">Pequena (R$ 30,00)</option>
+                            <option value="Media">Media (R$ 50,00)</option>
+                            <option value="Grande">Grande (R$ 60,00)</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Adicionais (R$ 6,00 cada)</label>
+                        <div class="form-check">
+                            <input type="checkbox" name="Opcionais" value="Borda Reacheada" class="form-check-input" />
+                            <label class="form-check-label">Borda Reacheada</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" name="Opcionais" value="Queijo em Dobro" class="form-check-input" />
+                            <label class="form-check-label">Queijo em Dobro</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" name="Opcionais" value="Bacon Extra" class="form-check-input" />
+                            <label class="form-check-label">Bacon Extra</label>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Endereço de Entrega</label>
+                        <input asp-for="Endereco" class="form-control" placeholder="Rua, Número e Bairro" required />
+                        <small class="text-muted">Taxa de Entrega : R$ 10,00</small>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 btn-lg">Fazer Pedido</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

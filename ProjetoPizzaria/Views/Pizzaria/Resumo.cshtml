@@ -1,0 +1,13 @@
+﻿@model ProjetoPizzaria.Models.Pedido
+
+<div class="container mt-5">
+	<div class="alert alert-success">
+		<h3>Pedido Confirmado</h3>
+		<hr />
+		<p><strong>Tamanho:</strong> @Model.Tamanho</p>
+		<p><strong>Adicionais:</strong> @(Model.Opcionais.Any() ? string.Join(",", Model.Opcionais) : "Nenhuma Opcao")</p>
+		<p><strong>Endereco:</strong> @Model.Endereco</p>
+		<h4 class="mt-4">Valor Total <span>@ViewBag.Total.ToString("")</span></h4>
+		<a asp-action="NovoPedido" class="btn btn-outline-primary mt-3">Novo Pedido</a>
+	</div>
+</div>
